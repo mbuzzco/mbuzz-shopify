@@ -1,0 +1,33 @@
+# Learn more: https://shopify.dev/docs/apps/tools/cli/configuration
+
+name = "mbuzz Attribution"
+client_id = "YOUR_CLIENT_ID_HERE"
+application_url = "https://mbuzz-shopify.fly.dev"
+embedded = true
+
+[access_scopes]
+# Learn more: https://shopify.dev/docs/api/usage/access-scopes
+scopes = "read_orders,read_customers,write_script_tags"
+
+[auth]
+redirect_urls = ["https://mbuzz-shopify.fly.dev/auth/callback"]
+
+[webhooks]
+api_version = "2024-10"
+
+# Order completed webhook - sent to mbuzz.co for attribution
+[[webhooks.subscriptions]]
+topics = ["orders/paid"]
+uri = "https://mbuzz.co/webhooks/shopify"
+
+# Customer created webhook - sent to mbuzz.co for identity linking
+[[webhooks.subscriptions]]
+topics = ["customers/create"]
+uri = "https://mbuzz.co/webhooks/shopify"
+
+[pos]
+embedded = false
+
+[build]
+automatically_update_urls_on_dev = true
+dev_store_url = ""

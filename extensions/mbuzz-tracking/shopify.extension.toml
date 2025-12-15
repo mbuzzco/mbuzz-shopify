@@ -1,0 +1,10 @@
+api_version = "2024-10"
+
+[[extensions]]
+type = "theme"
+name = "mbuzz Attribution"
+handle = "mbuzz-tracking"
+
+[[extensions.targeting]]
+target = "head"
+template = "blocks/tracking.liquid"

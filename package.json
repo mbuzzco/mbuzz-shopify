@@ -1,0 +1,39 @@
+{
+  "name": "mbuzz-shopify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "mbuzz multi-touch attribution for Shopify",
+  "scripts": {
+    "build": "remix vite:build",
+    "dev": "shopify app dev",
+    "lint": "eslint --cache --cache-location ./node_modules/.cache/eslint .",
+    "setup": "prisma generate && prisma migrate deploy",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.19.1",
+    "@remix-run/node": "^2.11.2",
+    "@remix-run/react": "^2.11.2",
+    "@remix-run/serve": "^2.11.2",
+    "@shopify/app-bridge-react": "^4.1.2",
+    "@shopify/polaris": "^13.9.0",
+    "@shopify/shopify-app-remix": "^3.2.0",
+    "@shopify/shopify-app-session-storage-prisma": "^5.1.0",
+    "isbot": "^5.1.14",
+    "prisma": "^5.19.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite-tsconfig-paths": "^5.0.1"
+  },
+  "devDependencies": {
+    "@remix-run/dev": "^2.11.2",
+    "@shopify/cli": "^3.66.1",
+    "@types/react": "^18.3.4",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

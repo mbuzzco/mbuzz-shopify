@@ -1,0 +1,68 @@
+<script>
+  window.mbuzzConfig = {
+    apiKey: '{{ block.settings.api_key }}',
+    apiUrl: '{{ block.settings.api_url | default: "https://mbuzz.co/api/v1" }}',
+    debug: {{ block.settings.debug | default: false }},
+    autoPageView: {{ block.settings.auto_page_view | default: true }},
+    autoAddToCart: {{ block.settings.auto_add_to_cart | default: true }},
+    autoIdentify: {{ block.settings.auto_identify | default: true }}
+  };
+
+  {% if customer %}
+  window.mbuzzCustomer = {
+    id: {{ customer.id | json }},
+    email: {{ customer.email | json }},
+    first_name: {{ customer.first_name | json }},
+    last_name: {{ customer.last_name | json }}
+  };
+  {% endif %}
+</script>
+
+{{ 'mbuzz-shopify.js' | asset_url | script_tag }}
+
+{% schema %}
+{
+  "name": "mbuzz Attribution",
+  "target": "head",
+  "settings": [
+    {
+      "type": "text",
+      "id": "api_key",
+      "label": "mbuzz API Key",
+      "info": "Get your API key from mbuzz.co/dashboard/api-keys"
+    },
+    {
+      "type": "text",
+      "id": "api_url",
+      "label": "API URL",
+      "default": "https://mbuzz.co/api/v1",
+      "info": "Only change if using a custom mbuzz deployment"
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_page_view",
+      "label": "Track page views automatically",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_add_to_cart",
+      "label": "Track add to cart automatically",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_identify",
+      "label": "Auto-identify logged in customers",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "debug",
+      "label": "Enable debug logging",
+      "default": false,
+      "info": "Logs tracking events to browser console"
+    }
+  ]
+}
+{% endschema %}
