@@ -12,18 +12,11 @@ scopes = "read_orders,read_customers,write_script_tags,read_customer_events"
 [auth]
 redirect_urls = ["https://mbuzz-shopify.fly.dev/auth/callback"]
 
-[webhooks]
-api_version = "2024-10"
-
-# Order completed webhook - sent to mbuzz.co for attribution
-[[webhooks.subscriptions]]
-topics = ["orders/paid"]
-uri = "https://mbuzz.co/webhooks/shopify"
-
-# Customer created webhook - sent to mbuzz.co for identity linking
-[[webhooks.subscriptions]]
-topics = ["customers/create"]
-uri = "https://mbuzz.co/webhooks/shopify"
+# Webhooks configured manually in Shopify admin (requires protected customer data approval)
+# See: https://shopify.dev/docs/apps/launch/protected-customer-data
+# Manual webhook setup: Settings → Notifications → Webhooks
+#   - orders/paid → https://mbuzz.co/webhooks/shopify
+#   - customers/create → https://mbuzz.co/webhooks/shopify
 
 [pos]
 embedded = false
