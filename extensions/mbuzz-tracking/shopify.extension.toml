@@ -1,6 +1,7 @@
 api_version = "2024-10"
 
 [[extensions]]
+uid = "bd0406fd-300d-2748-704a-0a39deb32b83b0d21610"
 type = "theme"
 name = "mbuzz Attribution"
 handle = "mbuzz-tracking"

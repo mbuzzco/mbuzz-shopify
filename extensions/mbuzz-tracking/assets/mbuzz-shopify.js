@@ -312,19 +312,6 @@
       return response;
     };
 
-    // Also listen for form submissions to /cart/add
-    document.addEventListener('submit', (e) => {
-      const form = e.target;
-      if (form.action && form.action.includes('/cart/add')) {
-        const formData = new FormData(form);
-        trackEvent('add_to_cart', {
-          variant_id: formData.get('id'),
-          quantity: formData.get('quantity') || 1
-        });
-        storeInCart();
-      }
-    });
-
     log('Add to cart tracking enabled');
   }
 

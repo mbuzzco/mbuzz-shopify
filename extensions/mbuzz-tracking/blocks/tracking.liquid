@@ -3,7 +3,7 @@
     apiKey: '{{ block.settings.api_key }}',
     apiUrl: '{{ block.settings.api_url | default: "https://mbuzz.co/api/v1" }}',
     debug: {{ block.settings.debug | default: false }},
-    autoPageView: {{ block.settings.auto_page_view | default: true }},
+    autoPageView: {{ block.settings.auto_page_view | default: false }},
     autoAddToCart: {{ block.settings.auto_add_to_cart | default: true }},
     autoIdentify: {{ block.settings.auto_identify | default: true }}
   };
@@ -18,7 +18,7 @@
   {% endif %}
 </script>
 
-{{ 'mbuzz-shopify.js' | asset_url | script_tag }}
+<script src="{{ 'mbuzz-shopify.js' | asset_url }}" defer></script>
 
 {% schema %}
 {
@@ -42,7 +42,8 @@
       "type": "checkbox",
       "id": "auto_page_view",
       "label": "Track page views automatically",
-      "default": true
+      "default": false,
+      "info": "Only enable if you need page view analytics"
     },
     {
       "type": "checkbox",

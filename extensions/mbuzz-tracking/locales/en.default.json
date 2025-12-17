@@ -1,0 +1,23 @@
+{
+  "name": "mbuzz Attribution",
+  "settings": {
+    "api_key": {
+      "label": "mbuzz API Key"
+    },
+    "api_url": {
+      "label": "API URL"
+    },
+    "auto_page_view": {
+      "label": "Track page views automatically"
+    },
+    "auto_add_to_cart": {
+      "label": "Track add to cart automatically"
+    },
+    "auto_identify": {
+      "label": "Auto-identify logged in customers"
+    },
+    "debug": {
+      "label": "Enable debug logging"
+    }
+  }
+}

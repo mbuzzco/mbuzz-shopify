@@ -7,7 +7,7 @@ embedded = true
 
 [access_scopes]
 # Learn more: https://shopify.dev/docs/api/usage/access-scopes
-scopes = "read_orders,read_customers,write_script_tags"
+scopes = "read_orders,read_customers,write_script_tags,read_customer_events"
 
 [auth]
 redirect_urls = ["https://mbuzz-shopify.fly.dev/auth/callback"]

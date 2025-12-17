@@ -1,0 +1,16 @@
+api_version = "2024-10"
+
+[[extensions]]
+uid = "e1332777-2f62-695a-cfe0-03eb02a15a262201d086"
+type = "web_pixel_extension"
+name = "mbuzz Checkout Pixel"
+handle = "mbuzz-pixel"
+runtime_context = "strict"
+
+[extensions.settings]
+type = "object"
+
+[extensions.settings.fields.api_key]
+name = "API Key"
+description = "Your mbuzz API key"
+type = "single_line_text_field"
