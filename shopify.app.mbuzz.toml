@@ -8,8 +8,10 @@ embedded = true
 [build]
 automatically_update_urls_on_dev = true
 
-# Webhooks configured manually in Shopify admin (requires protected customer data approval)
-# Manual webhook setup: Settings → Notifications → Webhooks
+[webhooks]
+api_version = "2024-10"
+# Subscriptions configured manually in Shopify admin (requires protected customer data approval)
+# Settings → Notifications → Webhooks:
 #   - orders/paid → https://mbuzz.co/webhooks/shopify
 #   - customers/create → https://mbuzz.co/webhooks/shopify
 
