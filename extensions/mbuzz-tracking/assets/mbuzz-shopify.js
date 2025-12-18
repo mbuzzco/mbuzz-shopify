@@ -4,6 +4,8 @@
   // Configuration
   const VISITOR_COOKIE = '_mbuzz_vid';
   const SESSION_COOKIE = '_mbuzz_sid';
+  const VISITOR_STORAGE_KEY = '_mbuzz_vid'; // localStorage key for checkout pixel access
+  const SESSION_STORAGE_KEY = '_mbuzz_sid'; // localStorage key for checkout pixel access
   const VISITOR_EXPIRY = 63072000; // 2 years in seconds
   const SESSION_EXPIRY = 1800;     // 30 minutes in seconds
   const CART_ATTR_VISITOR = '_mbuzz_visitor_id';
@@ -45,9 +47,19 @@
   function getVisitorId() {
     let vid = getCookie(VISITOR_COOKIE);
     if (!vid) {
+      // Try localStorage as fallback (may have been set in previous session)
+      vid = localStorage.getItem(VISITOR_STORAGE_KEY);
+    }
+    if (!vid) {
       vid = generateId();
-      setCookie(VISITOR_COOKIE, vid, VISITOR_EXPIRY);
       log('Created new visitor:', vid);
+    }
+    // Always ensure both cookie and localStorage are set
+    setCookie(VISITOR_COOKIE, vid, VISITOR_EXPIRY);
+    try {
+      localStorage.setItem(VISITOR_STORAGE_KEY, vid);
+    } catch (e) {
+      // localStorage may be disabled
     }
     return vid;
   }
@@ -62,6 +74,12 @@
     }
     // Always refresh session cookie to extend expiry
     setCookie(SESSION_COOKIE, sid, SESSION_EXPIRY);
+    // Also store in localStorage for checkout pixel access
+    try {
+      localStorage.setItem(SESSION_STORAGE_KEY, sid);
+    } catch (e) {
+      // localStorage may be disabled
+    }
     return { sessionId: sid, isNewSession };
   }
 
