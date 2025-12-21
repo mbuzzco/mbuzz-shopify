@@ -37,4 +37,4 @@ ENV PORT=3000
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "npx prisma migrate deploy && npx remix-serve ./build/server/index.js"]
+CMD ["sh", "-c", "npx prisma db push && npx remix-serve ./build/server/index.js"]
