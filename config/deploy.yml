@@ -10,7 +10,6 @@ proxy:
   ssl: true
   hosts:
     - shopify.mbuzz.co
-  app_port: 3000
 
 registry:
   server: ghcr.io
@@ -24,7 +23,7 @@ env:
     - SHOPIFY_API_SECRET
   clear:
     NODE_ENV: production
-    PORT: 3000
+    PORT: "80"
     SHOPIFY_APP_URL: https://shopify.mbuzz.co
     SCOPES: "read_orders,read_customers,write_script_tags,read_customer_events"
 

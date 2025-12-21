@@ -24,7 +24,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
 HEALTHCHECK --interval=5s --timeout=3s --start-period=10s --retries=3 \
-    CMD curl -f http://localhost:3000/ || exit 1
+    CMD curl -f http://localhost:80/ || exit 1
 
 COPY prisma ./prisma
 RUN npx prisma generate
@@ -36,8 +36,8 @@ USER node
 
 ENV NODE_ENV=production
 ENV DATABASE_URL="file:/data/shopify.sqlite"
-ENV PORT=3000
+ENV PORT=80
 
-EXPOSE 3000
+EXPOSE 80
 
 CMD ["sh", "-c", "npx prisma db push && npx remix-serve ./build/server/index.js"]
