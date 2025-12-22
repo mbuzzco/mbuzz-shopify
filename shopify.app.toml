@@ -1,8 +1,8 @@
 # Learn more: https://shopify.dev/docs/apps/tools/cli/configuration
 
 name = "mbuzz Attribution"
-client_id = "YOUR_CLIENT_ID_HERE"
-application_url = "https://mbuzz-shopify.fly.dev"
+client_id = "b13c6d944b53ac1e322ccf4b5d476660"
+application_url = "https://shopify.mbuzz.co"
 embedded = true
 
 [access_scopes]
@@ -10,7 +10,7 @@ embedded = true
 scopes = "read_orders,read_customers,write_script_tags,read_customer_events"
 
 [auth]
-redirect_urls = ["https://mbuzz-shopify.fly.dev/auth/callback"]
+redirect_urls = ["https://shopify.mbuzz.co/auth/callback"]
 
 [webhooks]
 api_version = "2024-10"

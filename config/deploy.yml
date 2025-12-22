@@ -1,0 +1,38 @@
+service: mbuzz-shopify
+
+image: vladiim/mbuzz-shopify
+
+servers:
+  web:
+    - 138.68.228.181
+
+proxy:
+  ssl: true
+  hosts:
+    - shopify.mbuzz.co
+
+registry:
+  server: ghcr.io
+  username: vladiim
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+env:
+  secret:
+    - SHOPIFY_API_KEY
+    - SHOPIFY_API_SECRET
+  clear:
+    NODE_ENV: production
+    PORT: 3000
+    SHOPIFY_APP_URL: https://shopify.mbuzz.co
+    SCOPES: "read_orders,read_customers,write_script_tags,read_customer_events"
+
+volumes:
+  - "mbuzz_shopify_data:/data"
+
+builder:
+  arch: amd64
+
+aliases:
+  logs: app logs -f
+  shell: app exec --interactive --reuse "sh"
