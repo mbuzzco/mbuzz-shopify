@@ -1,15 +1,12 @@
 (function() {
   'use strict';
 
+  // NOTE: Session cookie removed in 0.7.0 - server handles session resolution
   // Configuration
   const VISITOR_COOKIE = '_mbuzz_vid';
-  const SESSION_COOKIE = '_mbuzz_sid';
   const VISITOR_STORAGE_KEY = '_mbuzz_vid'; // localStorage key for checkout pixel access
-  const SESSION_STORAGE_KEY = '_mbuzz_sid'; // localStorage key for checkout pixel access
   const VISITOR_EXPIRY = 63072000; // 2 years in seconds
-  const SESSION_EXPIRY = 1800;     // 30 minutes in seconds
   const CART_ATTR_VISITOR = '_mbuzz_visitor_id';
-  const CART_ATTR_SESSION = '_mbuzz_session_id';
 
   // Get config from window (set by Liquid block)
   const config = window.mbuzzConfig || {};
@@ -64,25 +61,6 @@
     return vid;
   }
 
-  // Session ID management
-  function getSessionId() {
-    let sid = getCookie(SESSION_COOKIE);
-    const isNewSession = !sid;
-    if (!sid) {
-      sid = generateId();
-      log('Created new session:', sid);
-    }
-    // Always refresh session cookie to extend expiry
-    setCookie(SESSION_COOKIE, sid, SESSION_EXPIRY);
-    // Also store in localStorage for checkout pixel access
-    try {
-      localStorage.setItem(SESSION_STORAGE_KEY, sid);
-    } catch (e) {
-      // localStorage may be disabled
-    }
-    return { sessionId: sid, isNewSession };
-  }
-
   // Extract UTM parameters from URL
   function getUtmParams() {
     const params = new URLSearchParams(window.location.search);
@@ -95,10 +73,9 @@
     return Object.keys(utm).length > 0 ? utm : null;
   }
 
-  // Store visitor/session IDs in Shopify cart attributes
+  // Store visitor ID in Shopify cart attributes (for webhook attribution)
   async function storeInCart() {
     const visitorId = getVisitorId();
-    const { sessionId } = getSessionId();
 
     try {
       const response = await fetch('/cart/update.js', {
@@ -106,14 +83,13 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           attributes: {
-            [CART_ATTR_VISITOR]: visitorId,
-            [CART_ATTR_SESSION]: sessionId
+            [CART_ATTR_VISITOR]: visitorId
           }
         })
       });
 
       if (response.ok) {
-        log('Stored IDs in cart attributes');
+        log('Stored visitor ID in cart attributes');
       } else {
         warn('Failed to store cart attributes:', response.status);
       }
@@ -122,7 +98,8 @@
     }
   }
 
-  // Track session to mbuzz API
+  // Track initial session to mbuzz API (on first page view with UTMs)
+  // NOTE: Server handles session resolution via user_agent fingerprinting
   async function trackSession() {
     if (!apiKey) {
       warn('No API key configured');
@@ -130,24 +107,22 @@
     }
 
     const visitorId = getVisitorId();
-    const { sessionId, isNewSession } = getSessionId();
+    const utm = getUtmParams();
 
-    // Only track new sessions
-    if (!isNewSession) {
-      log('Existing session, skipping session track');
+    // Only track session on landing pages with UTM params (acquisition context)
+    if (!utm && !document.referrer) {
+      log('No UTM params or referrer, skipping session track');
       return;
     }
 
     const sessionData = {
       visitor_id: visitorId,
-      session_id: sessionId,
       url: window.location.href,
       referrer: document.referrer || null,
       user_agent: navigator.userAgent
     };
 
     // Add UTM params if present
-    const utm = getUtmParams();
     if (utm) {
       sessionData.utm = utm;
     }
@@ -163,7 +138,7 @@
       });
 
       if (response.ok) {
-        log('Session tracked:', sessionId);
+        log('Session tracked');
       } else {
         warn('Session tracking failed:', response.status);
       }
@@ -173,6 +148,7 @@
   }
 
   // Track event to mbuzz API
+  // NOTE: No session_id - server resolves session via user_agent fingerprinting
   async function trackEvent(eventType, properties = {}) {
     if (!apiKey) {
       warn('No API key configured');
@@ -180,13 +156,12 @@
     }
 
     const visitorId = getVisitorId();
-    const { sessionId } = getSessionId();
 
     const eventData = {
       events: [{
         event_type: eventType,
         visitor_id: visitorId,
-        session_id: sessionId,
+        user_agent: navigator.userAgent,
         timestamp: new Date().toISOString(),
         properties: {
           url: window.location.href,
@@ -219,6 +194,7 @@
   }
 
   // Track conversion to mbuzz API
+  // NOTE: No session_id - server resolves session via user_agent fingerprinting
   async function trackConversion(conversionType, properties = {}) {
     if (!apiKey) {
       warn('No API key configured');
@@ -226,13 +202,12 @@
     }
 
     const visitorId = getVisitorId();
-    const { sessionId } = getSessionId();
 
     const conversionData = {
       conversion: {
         conversion_type: conversionType,
         visitor_id: visitorId,
-        session_id: sessionId,
+        user_agent: navigator.userAgent,
         ...properties
       }
     };
@@ -350,12 +325,12 @@
 
   // Initialize
   function init() {
-    log('Initializing mbuzz tracking');
+    log('Initializing mbuzz tracking (v0.7.0 - server-side sessions)');
 
-    // Store IDs in cart (for webhook attribution)
+    // Store visitor ID in cart (for webhook attribution)
     storeInCart();
 
-    // Track session (new sessions only)
+    // Track session on landing pages with acquisition context
     trackSession();
 
     // Setup auto-tracking
@@ -376,12 +351,12 @@
   }
 
   // Expose public API
+  // NOTE: getSessionId removed in v0.7.0 - server handles sessions
   window.mbuzz = {
     event: trackEvent,
     conversion: trackConversion,
     identify: identify,
-    getVisitorId: getVisitorId,
-    getSessionId: () => getSessionId().sessionId
+    getVisitorId: getVisitorId
   };
 
   // Initialize when DOM is ready

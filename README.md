@@ -95,11 +95,13 @@ Update `shopify.app.toml` with your production URL before deploying.
 ```
 Customer visits store
     ↓
-Theme Extension sets cookies (_mbuzz_vid, _mbuzz_sid)
+Theme Extension sets visitor cookie (_mbuzz_vid)
+    ↓
+Events sent with user_agent for server-side session resolution
     ↓
 Customer adds to cart
     ↓
-Theme Extension stores IDs in cart.attributes
+Theme Extension stores visitor_id in cart.attributes
     ↓
 Customer completes checkout
     ↓
@@ -109,6 +111,8 @@ mbuzz extracts visitor_id from note_attributes
     ↓
 Conversion created with full attribution
 ```
+
+> **Note (v0.7.0+)**: Session cookies (`_mbuzz_sid`) are no longer used. The mbuzz server handles session resolution using device fingerprinting (IP + User Agent) with a true 30-minute sliding window.
 
 ## License
 
