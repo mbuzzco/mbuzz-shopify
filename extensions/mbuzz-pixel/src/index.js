@@ -5,7 +5,7 @@
  * customer email for identity linking during checkout.
  */
 
-const API_URL = "https://mbuzz.co/api/v1";
+const API_URL = "https://api.mbuzz.co/api/v1";
 const VISITOR_COOKIE = "_mbuzz_vid";
 
 register(({ analytics, browser, settings }) => {

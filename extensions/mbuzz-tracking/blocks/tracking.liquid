@@ -1,7 +1,7 @@
 <script>
   window.mbuzzConfig = {
     apiKey: '{{ block.settings.api_key }}',
-    apiUrl: '{{ block.settings.api_url | default: "https://mbuzz.co/api/v1" }}',
+    apiUrl: '{{ block.settings.api_url | default: "https://api.mbuzz.co/api/v1" }}',
     debug: {{ block.settings.debug | default: false }},
     autoPageView: {{ block.settings.auto_page_view | default: false }},
     autoAddToCart: {{ block.settings.auto_add_to_cart | default: true }},
@@ -35,7 +35,7 @@
       "type": "text",
       "id": "api_url",
       "label": "API URL",
-      "default": "https://mbuzz.co/api/v1",
+      "default": "https://api.mbuzz.co/api/v1",
       "info": "Only change if using a custom mbuzz deployment"
     },
     {

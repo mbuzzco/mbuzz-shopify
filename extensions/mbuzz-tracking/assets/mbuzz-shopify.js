@@ -11,7 +11,7 @@
   // Get config from window (set by Liquid block)
   const config = window.mbuzzConfig || {};
   const apiKey = config.apiKey;
-  const apiUrl = config.apiUrl || 'https://mbuzz.co/api/v1';
+  const apiUrl = config.apiUrl || 'https://api.mbuzz.co/api/v1';
   const debug = config.debug || false;
 
   // Logging
